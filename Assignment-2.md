@@ -197,7 +197,7 @@ Note: The example above shows 6 arguments, but your program should work with *an
 ### Task 4: Multiple Frames
 
 Now we want to create two frames -- one of them is a grey rectangle from (50,50) to (500,500), and the other is
-a yellow rectangle from (450,450) to (600,600).  We want the first half of the balls (by command-line order) to bounce only inside the grey rectangle, and the second half of the balls to only bounce outside both rectangles (See image to understand better). 
+a yellow rectangle from (450,450) to (600,600).  We want the first half of the balls (by command-line order) to bounce only inside the grey rectangle, and the second half of the balls to bounce only outside both rectangles (See image to understand better). 
 
 Your program should be called `MultipleFramesBouncingBallsAnimation`.
 As before, this program is invoked from the commandline, and each argument is a size of a Ball:
