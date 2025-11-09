@@ -226,8 +226,8 @@ For this assignment, because you do not know better yet, it is OK to have the ch
 
 ## Summary
 
-Since this assignment is based on the previous one, you also need to submit the classes like Point, Line, etc. that you developed in Assignment 1.
-In addition to the build.xml file (which must not be modified), your final submission should include (at least) the following classes and **the classes from Assignment 1** in the src directory, with at least the functionality and methods as described above.
+Since this assignment is based on the previous one, you also need to **submit the classes like Point, Line, etc. that you developed in Assignment 1**.
+In addition to the build.xml file (which must not be modified) and the files from assignment 1, your final submission should include (at least) the following classes and the src directory, with at least the functionality and methods as described above.
 
 * Ball
 * Velocity
