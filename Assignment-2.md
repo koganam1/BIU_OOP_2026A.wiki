@@ -194,8 +194,6 @@ Note: The example above shows 6 arguments, but your program should work with *an
 
 **Note:** The colors of the balls are arbitrary and do not affect the correctness of the program. You may choose any color, but the balls must be drawn as *full (filled)* circles, not just outlines.
 
-**Note:** The colors of the balls are arbitrary and do not affect the correctness of the program. You may choose any color.
-
 ### Task 4: Multiple Frames
 
 Now we want to create two frames -- one of them is a grey rectangle from (50,50) to (500,500), and the other is
