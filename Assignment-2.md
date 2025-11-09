@@ -146,7 +146,7 @@ Now change the animation code from above to:
    }
 ```
 
-**Note:** For all submitted programs, the GUI size must be fixed at **800×600**.
+**Note: For all submitted programs, the GUI size must be fixed at 800×600**.
 
 (question: what happens if we do not invoke setVelocity before the loop? make sure the program does not crash!)
 
@@ -214,7 +214,7 @@ As before, this program is invoked from the commandline, and each argument is a 
 
 (As before, the number of balls is not fixed, but you can assume an even number of balls. We note that it is a much better practice to somehow handle also the case of a non-even number of balls.)
   
-Use the fixed GUI size of 800 × 600 as defined earlier.
+Note: use the fixed GUI size of **800 × 600** as defined earlier.
 
 ###  Special cases and notes
 * If a ball from the gray frame overlaps with the yellow frame, you may either let it be visually hidden by the yellow frame or make it bounce and change direction — your choice.
