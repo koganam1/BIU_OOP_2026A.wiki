@@ -248,7 +248,7 @@ Remember you can specify command line arguments like this:
 You do not need to include the file biuoop.jar, and can assume it is available in the same directory as `build.xml`.
 
 **Make sure you submit the assignment according to the submission instructions. **
-**Run the task on the university's servers (for example, with Mobox) and on the CMD and make sure that it runs with the runing command outside your workspace with the folder you're actually submit. **
+**Run the task on the university's servers (for example, with MobaXterm) and on the CMD and make sure that it runs with the running command outside your workspace with the folder you're actually submit. **
 
 ## Several End Notes
 
