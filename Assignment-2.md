@@ -190,7 +190,7 @@ This will create an animation with 6 balls, of sizes 12, 2, 3, 4, 2 and 9 respec
 Each ball will start in a random location on the screen. Each ball will start with a different speed -- we want larger balls to be slower (but balls above size 50 can all have the same slow speed).
 Each ball will change direction when hitting the window border.
 
-Note: The example above shows 6 arguments, but your program should work with *any* number of arguments (zero or more). The number of balls is determined by how many sizes are passed on the command line.
+The example above shows 6 arguments, but your program should work with *any* number of arguments (zero or more). The number of balls is determined by how many sizes are passed on the command line.
 
 **Note:** The colors of the balls are arbitrary and do not affect the correctness of the program. You may choose any color, but the balls must be drawn as *full (filled)* circles, not just outlines.
 
