@@ -227,13 +227,15 @@ For this assignment, because you do not know better yet, it is OK to have the ch
 ## Summary
 
 Since this assignment is based on the previous one, you also need to **submit the classes like Point, Line, etc. that you developed in Assignment 1**.
-In addition to the build.xml file (which must not be modified) and the files from assignment 1, your final submission should include (at least) the following classes and the src directory, with at least the functionality and methods as described above.
+In addition to the build.xml file (which must not be modified), your final submission should include the entire src directory. The src directory must contain both the classes from Assignment 1 and the following new classes:
 
 * Ball
 * Velocity
 * BouncingBallAnimation
 * MultipleBouncingBallsAnimation
 * MultipleFramesBouncingBallsAnimation
+
+Each class must implement at least the functionality and methods described in the instructions above and **maintain the exact method signatures as defined.**
 
 Your `build.xml` includes the targets `compile` to compile everything, 
 `clean` to delete the bin folder, `check` to run the checkstyle and `run2`, `run3`, `run4` as described above. 
