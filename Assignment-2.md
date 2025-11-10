@@ -23,7 +23,7 @@ You will draw balls (which are circles) and move them across the screen.
 ### What to submit?
 You need to include all the classes defined below.
 
-The target `ant run2` will run the `BouncingBallAnimation` class, `ant run3` will run the `MultipleBouncingBallsAnimation` class, and target `run4` will run the `MultipleFramesBouncingBallsAnimation`.
+The target `ant run2` will run the `BouncingBallAnimation` class, `ant run3` will run the `MultipleBouncingBallsAnimation` class, and target `run4` will run the `MultipleFramesBouncingBallsAnimation` class.
 
 ### Task 1: Static Balls which you can draw.
 
