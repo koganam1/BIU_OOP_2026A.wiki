@@ -58,9 +58,9 @@ public class BallsTest1 {
       GUI gui = new GUI("Balls Test 1", 800, 600);
       DrawSurface d = gui.getDrawSurface();
       
-      Ball b1 = new Ball(100,100,30,java.awt.Color.RED);
-      Ball b2 = new Ball(100,150,10,java.awt.Color.BLUE);
-      Ball b3 = new Ball(80,249,50,java.awt.Color.GREEN);
+      Ball b1 = new Ball(100.0,100.0,30,java.awt.Color.RED);
+      Ball b2 = new Ball(100.0,150.0,10,java.awt.Color.BLUE);
+      Ball b3 = new Ball(80.0,249.0,50,java.awt.Color.GREEN);
 
       b1.drawOn(d);
       b2.drawOn(d);
