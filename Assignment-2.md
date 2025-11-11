@@ -58,9 +58,9 @@ public class BallsTest1 {
       GUI gui = new GUI("Balls Test 1", 800, 600);
       DrawSurface d = gui.getDrawSurface();
       
-      Ball b1 = new Ball(100.0,100.0,30,java.awt.Color.RED);
-      Ball b2 = new Ball(100.0,150.0,10,java.awt.Color.BLUE);
-      Ball b3 = new Ball(80.0,249.0,50,java.awt.Color.GREEN);
+      Ball b1 = new Ball(new Point(100.0, 100.0), 30, java.awt.Color.RED);
+      Ball b2 = new Ball(new Point(100.0, 150.0), 10, java.awt.Color.BLUE);
+      Ball b3 = new Ball(new Point(80.0, 249.0), 50, java.awt.Color.GREEN);
 
       b1.drawOn(d);
       b2.drawOn(d);
@@ -84,7 +84,7 @@ Using our graphical package, we can do animation using a loop such as the follow
       java.util.Random rand = new java.util.Random();
       while (true) {
          DrawSurface d = gui.getDrawSurface();
-         Ball ball = new Ball(rand.nextInt(800), rand.nextInt(600), 30, java.awt.Color.BLACK);
+         Ball ball = new Ball(new Point(rand.nextInt(800), rand.nextInt(600)), 30, java.awt.Color.BLACK);
          ball.drawOn(d);
          gui.show(d);
          sleeper.sleepFor(50);  // wait for 50 milliseconds.
@@ -134,7 +134,7 @@ Now change the animation code from above to:
    static private void drawAnimation(Point start, double dx, double dy) {
       GUI gui = new GUI("title",800,600);
       Sleeper sleeper = new Sleeper();
-      Ball ball = new Ball(start.getX(), start.getY(), 30, java.awt.Color.BLACK);
+      Ball ball = new Ball(start, 30, java.awt.Color.BLACK);
       ball.setVelocity(dx, dy);
       while (true) {
          ball.moveOneStep();
