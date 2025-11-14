@@ -84,7 +84,7 @@ Using our graphical package, we can do animation using a loop such as the follow
       java.util.Random rand = new java.util.Random();
       while (true) {
          DrawSurface d = gui.getDrawSurface();
-         Ball ball = new Ball(new Point(rand.nextInt(800), rand.nextInt(600)), 30, java.awt.Color.BLACK);
+         Ball ball = new Ball(new Point((double) rand.nextInt(800), (double) rand.nextInt(600)), 30, java.awt.Color.BLACK);
          ball.drawOn(d);
          gui.show(d);
          sleeper.sleepFor(50);  // wait for 50 milliseconds.
