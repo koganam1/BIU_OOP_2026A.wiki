@@ -17,7 +17,7 @@ A new Object-oriented construct we will use is Interfaces.
 In this assignment, you will create many classes/methods, and the project is starting to grow.
 It's a good time to apply what we learnt in class about testing your code, the earlier the better.
 
-We supply this [build.xml](https://github.com/koganam1/BIU_OOP_2025B/blob/main/ass3/build.xml) for the assignment.
+We supply this [build.xml](https://github.com/koganam1/BIU_OOP_2026A/blob/main/ass3/build.xml) for the assignment.
 
 ## Interfaces
 
@@ -451,7 +451,7 @@ Create a class file called `Ass3Game` with a main method that does the following
     The exact sizes and colors are not important, but choose reasonable sizes and make each row a different color.
 -   The balls should never leave the screen, it's your responsibility to ensure this never happens. Hint: there is a simple way to do this.
 
-![ass3game](https://github.com/koganam1/BIU_OOP_2025A/blob/main/ass3/arkanoid-ass3.png)
+![ass3game](https://github.com/koganam1/BIU_OOP_2026A/blob/main/ass3/arkanoid-ass3.png)
 
 ## What to submit:
 
