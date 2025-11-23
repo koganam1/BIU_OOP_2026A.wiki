@@ -53,7 +53,7 @@ public class X implements Y {
     void C(int i3) {
         // ...
     }
-    // it is OK to have additional methods not specified in the interface.
+    //It is OK to have additional methods not specified in the interface.
 }
 ```
 
@@ -62,6 +62,26 @@ So, when we say "class X should implement interface Y", you can think of it as s
 ## biuoop
 
 We remind you that the `biuoop` package and documentation are available [here](https://u.cs.biu.ac.il/~kleinay/biuoop-1.4-doc/).
+
+Here is the revised section with the added note:
+
+---
+
+## Before You Start – Planning and UML Diagram
+
+In this assignment, you are required not only to implement the game components, but also to **plan your design in advance**.
+Before writing any code, you must prepare a **UML Class Diagram** that includes all the classes and interfaces that are involved in your implementation.
+
+We reviewed **UML Class Diagrams** in previous recitations.
+If you want an additional reference, you may read this overview from GeeksforGeeks:
+[https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-class-diagrams/](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-class-diagrams/)
+
+You may use **draw.io** to create the diagram, or any other diagramming tool, and submit it along with your code. Using AI-based tools to assist you in producing the diagram is also allowed.
+
+Most (or all) of the diagram should be prepared **before you start coding**, and should guide your design decisions throughout the implementation.
+
+---
+
 
 ## Part 1 -- Collision Detection
 
@@ -151,9 +171,8 @@ velocity.
 
 Now that we have introduced the `Block` class, we don't have a collision with the screen border anymore,
 rather to an instance of the `Block` class, that can be either a block in the middle of the game,
-or a block in the edge of the screen. However, the rule for changing the velocity remains the same,
-that is, if the ball hits a vertical edge of the block, the horizontal direction should change, and
-if the ball hits an horizontal edge of the block, the vertical direction should change.
+or a block at the edge of the screen. However, the rule for changing the velocity remains the same. That is, if the ball hits a vertical edge of the block, the horizontal direction should change, and
+if the ball hits a horizontal edge of the block, the vertical direction should change.
 
 ### GameEnvironment
 
@@ -199,16 +218,16 @@ the obstacles in the game environment:
 Here is the movement algorithm the ball should follow (we assume that a ball hits a surface if its center hits a surface, and we assume the ball will be small enough for this to look good):
 
 ```
-1) compute the ball trajectory (the trajectory is "how the ball will move
- without any obstacles" -- its a line starting at current location, and
-ending where the velocity will take the ball if no collisions will occur).
+1) Compute the ball trajectory (the trajectory is "how the ball will move
+ without any obstacles" - it's a line starting at the current location, and
+ending where the velocity will take the ball if no collisions occur).
 
 2) Check (using the game environment) if moving on this trajectory will hit anything.
 
 2.1) If no, then move the ball to the end of the trajectory.
 
 2.2) Otherwise (there is a hit):
-2.2.2) move the ball to "almost" the hit point, but just slightly before it.
+2.2.2) Move the ball to "almost" the hit point, but just slightly before it.
 2.2.3) notify the hit object (using its hit() method) that a collision occurred.
 2.2.4) update the velocity to the new velocity returned by the hit() method.
 ```
@@ -216,7 +235,7 @@ ending where the velocity will take the ball if no collisions will occur).
 ### Does it work?
 
 This is a good location to set up a simple program to see if the collision
-mechanism and ball movement works! (of course, it would have been a good idea
+mechanism and ball movement work! (of course, it would have been a good idea
 to perform some extra tests along the way as well...).
 
 We suggest that before proceeding, you create a simple main that does the following:
@@ -229,12 +248,12 @@ We suggest that before proceeding, you create a simple main that does the follow
 
 You may want to have some very wide or tall blocks at the borders of your screen so that the ball does not fall off the borders. Make sure things behave as expected -- the ball should bounce to the correct direction whenever it hits any of the blocks. The movement should look relatively smooth.
 
-One thing to be particularly aware of is what happens when a ball hits a block: if it hits is from below or above, it should change the vertical direction. If it is hit from the sides, it should change its horizontal direction. Make sure this is indeed what happens!
+One thing to be particularly aware of is what happens when a ball hits a block: if it hits it from below or above, it should change the vertical direction. If it is hit from the sides, it should change its horizontal direction. Make sure this is indeed what happens!
 
 ## Part 2 -- the Sprite interface
 
 In computer graphics and games, a [Sprite](<http://en.wikipedia.org/wiki/Sprite_(computer_graphics)>) is a game object that can be drawn to the screen (and which is not just a background image).  
-Sprites can be drawn on the screen, and can be notified that time has passed (so that they know to change their position / shape / appearance / etc).
+Sprites can be drawn on the screen, and can be notified that time has passed (so that they know to change their position/shape / appearance / etc).
 In our design, all of the game objects (Ball, Block, Paddle, ...) are `Sprite`s -- they will implement the `Sprite` interface:
 
 ```java
@@ -247,9 +266,9 @@ public interface Sprite {
 ```
 
 Notice that `Ball` and `Block` already implement a part of the interface -- they both have a `drawOn` method. In order to make it official, you need to add the "implements" part to the class definition, and implement also the `timePassed` method. What should `timePassed` do? For the ball, it should move one step.
-For the block, currently we do nothing. If we wanted to have animated blocks (for example, blocks that change their color over time, or have a different graphics effect) we could use the timePassed method to implement this behavior.
+For the block, currently, we do nothing. If we wanted to have animated blocks (for example, blocks that change their color over time, or have a different graphics effect) we could use the timePassed method to implement this behavior.
 
-What do we gain by introducing the `Sprite` interface? We can now simplify the animation loop, and decouple it from the specific game objects -- the animation loop should not care that we have a ball and some blocks and a paddle and deal with each of them individually. As far as the animation loop is concerned, there is only a collection of sprites. It will then first draw all of the sprites, then notify all of them that time has passed. We can then dynamically add different sprites (say we want to suddenly have two balls instead of one, or introduce a new type of a block, or maybe a flying monster) without touching the logic of the animation loop -- as far as it concerned, nothing has changed: there's just a collection of sprites.
+What do we gain by introducing the `Sprite` interface? We can now simplify the animation loop and decouple it from the specific game objects -- the animation loop should not care that we have a ball and some blocks and a paddle and deal with each of them individually. As far as the animation loop is concerned, there is only a collection of sprites. It will then first draw all of the sprites, then notify all of them that time has passed. We can then dynamically add different sprites (say we want to suddenly have two balls instead of one, or introduce a new type of a block, or maybe a flying monster) without touching the logic of the animation loop -- as far as it concerned, nothing has changed: there's just a collection of sprites.
 
 ### The new animation loop
 
@@ -272,10 +291,8 @@ Please notice: the SpriteCollection class supports the addition of new sprites.
 Does it make sense then to store the sprites in a simple array? What else can you use?
 
 Ok, so we have a collection of sprites. Where will it live?
-We will create a `Game` class that will hold the sprites and
-the collidables, and will be in charge of the animation
-(This class is currently fairly basic, we will change it in
-future assignments).
+We will create a `Game` class that will hold the sprites and the collidables, and will be in charge of the animation
+(This class is currently fairly basic; we will change it in future assignments).
 
 ```java
 public class Game {
@@ -299,10 +316,10 @@ the GUI, adding the blocks in a nice pattern, adding the ball (associating
 the ball with the GameEnvironment) and adding
 any other game objects (such as the paddle).
 In this assignment, the size of the GUI is 800 (width) \* 600 (height).
-The `run()` method is the animation loop, that will go over all the sprites, and
+The `run()` method is the animation loop, which will go over all the sprites, and
 call drawOn and timePassed on each of them.
 
-The `run()` method will be the similar to the game loop from before, but will
+The `run()` method will be similar to the game loop from before, but will
 use the sprites collection:
 
 ```java
@@ -328,14 +345,14 @@ public void run() {
 }
 ```
 
-First, above the loop we set the `framePerSeconds` number to 60 (we want a smooth animations that displays 60 different frames in a second, if possible). This means that each frame in the animation can last `1000 / framesPerSecond` milliseconds (we keep this in `millisecondsPerFrame`).
+First, above the loop we set the `framePerSeconds` number to 60 (we want a smooth animation that displays 60 different frames in a second, if possible). This means that each frame in the animation can last `1000 / framesPerSecond` milliseconds (we keep this in `millisecondsPerFrame`).
 
-Another change from the previous loop are the lines marked as `// timing`. Because we are now doing more work in the loop body, the time it takes to perform the work may be non-negligible. We therefor subtract the time it takes to do the work from the sleep time of `millisecondsPerFrame` milliseconds.
+Another change from the previous loop is the lines marked as `// timing`. Because we are now doing more work in the loop body, the time it takes to perform the work may be non-negligible. We therefore subtract the time it takes to do the work from the sleep time of `millisecondsPerFrame` milliseconds.
 
 Now let's discuss `initialize`.
 Note that a Ball is just a sprite, but a Block is both
 a sprite and a collidable. So when we add a Ball we need to call only
-`addSprite()` but when we add a Block we need to call both `addSprite` and `addCollidable`.
+`addSprite()`, but when we add a Block we need to call both `addSprite` and `addCollidable`.
 What if we forget one of them? Or if we try to add ball as a collidable?
 This is error-prone. What can we do? One way around this
 is to let each of the game objects know how they should be added to the game.
@@ -360,7 +377,7 @@ public class Game {
 
 ### Make it work
 
-Create a program with main that does the following, and make sure that it works (that is, creates a ball and blocks, and the ball is bouncing around the screen hitting blocks and changing directions).
+Create a program with main that does the following, and make sure that it works (that is, creates a ball and blocks, and the ball is bouncing around the screen, hitting blocks and changing directions).
 
 ```java
 public static void main(String[] args) {
@@ -372,7 +389,7 @@ public static void main(String[] args) {
 
 ## Part 3 -- the Paddle
 
-The `Paddle` is the player in the game. It is a rectangle that is controlled by the arrow keys, and moves according to the player key presses. It should implement the Sprite and the Collidable interfaces. It should also know how to move to the left and to the right:
+The `Paddle` is the player in the game. It is a rectangle that is controlled by the arrow keys, and moves according to the player's key presses. It should implement the Sprite and the Collidable interfaces. It should also know how to move to the left and to the right:
 
 ```java
 public class Paddle implements Sprite, Collidable {
@@ -394,14 +411,14 @@ public class Paddle implements Sprite, Collidable {
 }
 ```
 
-How does the Paddle move? its `timePassed` method should check if the "left" or "right" keys are pressed, and if so move it accordingly.
+How does the Paddle move? Its `timePassed` method should check if the "left" or "right" keys are pressed, and if so move it accordingly.
 
 The paddle moves in a **circular fashion**, so that when it reaches the edge of the screen it moves to the other side. The paddle should move only while the corresponding arrow key is currently pressed. If the player releases the key, the paddle must stop immediately (no continuous movement after the key is released).
 
 ### Reading key presses
 
 In order to read the key presses, you can use the `KeyboardSensor` interface from the biuoop class.
-A `KeyboardSensor` is created from a gui object:
+A `KeyboardSensor` is created from a GUI object:
 
 ```java
 //...
@@ -418,7 +435,7 @@ if (keyboard.isPressed("a")) {
 }
 ```
 
-In order to check for "special" keys such as the arrows or the return key, use the special
+In order to check for "special" keys, such as the arrows or the return key, use the special
 constants defined in KeyboardSensor, for example:
 
 ```java
@@ -429,8 +446,8 @@ if (keyboard.isPressed(KeyboardSensor.LEFT_KEY)) {
 
 ### A more "Fun" Paddle:
 
-In order for the game to be more enjoyable, we require the following behavior from the paddle: think of the paddle as having 5 equally-spaced regions. The behavior of the ball's bounce depends on where it hits the paddle. Let's denote the left-most region as 1, the rightmost as 5 & everything in between accordingly (for example the middle region is 3).
-If the ball hits the middle region (region 3), it should keep its horizontal direction and only change its vertical one (like when hitting a block). However, if we hit region 1, the ball should bounce back with an angle of 300 degrees (-60), regardless of where it came from. Remember, angle 0 = 360 is "up", so 300 means "a lot to the left". Similarly, for region 2 is should bounce back 330 degrees (a little to the left), for region 4 it should bounce in 30 degrees, and for region 5 in 60 degrees.
+In order for the game to be more enjoyable, we require the following behavior from the paddle: think of the paddle as having 5 equally-spaced regions. The behavior of the ball's bounce depends on where it hits the paddle. Let's denote the left-most region as 1, the rightmost as 5 & everything in between accordingly (for example, the middle region is 3).
+If the ball hits the middle region (region 3), it should keep its horizontal direction and only change its vertical one (like when hitting a block). However, if we hit region 1, the ball should bounce back with an angle of 300 degrees (-60), regardless of where it came from. Remember, angle 0 = 360 is "up", so 300 means "a lot to the left". Similarly, for region 2, it should bounce back 330 degrees (a little to the left), for region 4, it should bounce in 30 degrees and for region 5 in 60 degrees.
 
 ### Make it work
 
@@ -445,7 +462,7 @@ Your implementation must prevent situations where the ball gets “inside” the
 
 Create a class file called `Ass3Game` with a main method that does the following:
 
--   Create a game object, initializes and runs it. Reminder, the screen needs to be 800 \* 600.
+-   Create a game object, initialize and run it. Reminder, the screen needs to be 800 \* 600.
 -   The game should include a paddle (which is controlled by the left and right arrows), **two** balls, and blocks.
 -   The blocks should be arranged in a pattern following the image below.
     The exact sizes and colors are not important, but choose reasonable sizes and make each row a different color.
@@ -455,16 +472,16 @@ Create a class file called `Ass3Game` with a main method that does the following
 
 ## What to submit:
 
-Your submission should include all the classes and interfaces described above. Since this assigment is based
-on the previous one, you also need to submit the classes like `Point`, `Line`, etc you developed in `Ass2`.
-On the other hand, don't submit classes unrelated to this assignment such as `MultipleBouncingBallsAnimation`. 
-As always, you should follow the general submission instructions for this course.
+Your submission should include all the classes and interfaces described above. Since this assignment is based
+on the previous one, you also need to submit the classes like `Point`, `Line`, etc, you developed in `Ass2`.
+On the other hand, don't submit classes unrelated to this assignment, such as `MultipleBouncingBallsAnimation`. In addition, submit a PDF version of the UML diagram at the same directory level as the build.xml file. Name the file `diagram.pdf`.
+As always, you should follow the general submission instructions for this course. 
 
 ## Several End Notes
 
 -   Remember, the paddle moves in a circular fashion, so that when it reaches the edge of the screen it moves to the other side. 
--   All the interfaces, classes, methods need to be implemented without changing the name or the signature of the method.
--   You are allowed to add fields, methods, classes, interfaces to your project.
+-   All the interfaces, classes, and methods need to be implemented without changing the name or the signature of the method.
+-   You are allowed to add fields, methods, classes, and interfaces to your project.
 -   You are allowed to use all the packages of the standard Java library except the `java.awt.geom.Line2D` class.
 -   You are not allowed to use the function `instanceof`.
 -   It is allowed to change methods and method signatures from Assignment 2 when needed.
