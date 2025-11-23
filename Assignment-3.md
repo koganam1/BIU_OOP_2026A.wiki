@@ -14,10 +14,10 @@ its direction. In this assignment, the blocks will remain on the screen after be
 
 A new Object-oriented construct we will use is Interfaces.
 
-In this assignment, you will create many classes/methods, and the project is starting to grow.
-It's a good time to apply what we learnt in class about testing your code, the earlier the better.
+In this assignment, you will create many classes/methods, and the project is beginning to grow in complexity.
+It is a good time to apply what we learnt in class about testing your code, the earlier the better.
 
-We supply this [build.xml](https://github.com/koganam1/BIU_OOP_2026A/blob/main/ass3/build.xml) for the assignment.
+We supply this [build.xml](https://github.com/koganam1/BIU_OOP_2026A/blob/main/ass3/build.xml) for the assignment (do not change it).
 
 ## Interfaces
 
