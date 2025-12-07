@@ -354,7 +354,7 @@ You should also include a class called `ExpressionsTest` including a `main` meth
 Each printing should be performed on its own line, do not add extra text, and do not add spaces between the lines.
 
 **Example of a full print from the assignment:**
-
+(with chosen expression ((x & y) ^ T))
 ```java
 ((x & y) ^ T)
 
