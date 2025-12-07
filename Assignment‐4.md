@@ -357,15 +357,10 @@ Each printing should be performed on its own line, do not add extra text, and do
 (with chosen expression ((x & y) ^ T))
 ```java
 ((x & y) ^ T)
-
 true
-
-(((x A y) A (x A y)) A (((x A y) A (x A y)) A T)) 
-A (T A (((x A y) A (x A y)) A T))
-
+(((x A y) A (x A y)) A (((x A y) A (x A y)) A T)) A (T A (((x A y) A (x A y)) A T))
 ((( ((x V x) V (y V y)) V ((x V x) V (y V y)) ) V (T V T)) V (((x V x) V (y V y)) V T))
-
- (~(x & y))
+(~(x & y))
 ```
 
 
