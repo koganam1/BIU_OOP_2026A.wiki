@@ -21,7 +21,7 @@ We supply this [build.xml](https://github.com/HodyahAdler/BIU_OOP_winter2024/blo
 Our goal is to represent logical expressions such as:
 
 ```
-~((T & (x | y))^x)
+(~((T & (x | y))^x))
 ```
 
 Where `T` is a value of "True", and the following symbols are used for logical operators:
@@ -200,7 +200,7 @@ The string representations are as follows:
 | Nand(x, y) | (x A y) |
 | Nor(x, y) | (x V y) |
 | Xnor(x, y) | (x \# y) |
-| Not(x) | ~(x) |
+| Not(x) | (~(x)) |
 
 > **⚠️ You have to use the exact same symbols, since the assignment will be checked with an automatic test as well.**
 
@@ -318,15 +318,15 @@ You need to support the following simplifications:
 * x | 1 = 1
 * x | 0 = x
 * x | x = x
-* x ^ 1 = ~(x)
+* x ^ 1 = (~(x))
 * x ^ 0 = x
 * x ^ x = 0
-* x A 1 = ~(x)
+* x A 1 = (~(x))
 * x A 0 = 1
-* x A x = ~(x)
+* x A x = (~(x))
 * x V 1 = 0
-* x V 0 = ~(x)
-* x V x = ~(x)
+* x V 0 = (~(x))
+* x V x = (~(x))
 * x \# x = 1
 * An expression without variables evaluates to its result. `((T & T) | F) ^ T => F`.
 
@@ -359,7 +359,7 @@ Each printing should be performed on its own line, do not add extra text, and do
 ((x & y) ^ T)
 true
 (((x A y) A (x A y)) A (((x A y) A (x A y)) A T)) A (T A (((x A y) A (x A y)) A T))
-((( ((x V x) V (y V y)) V ((x V x) V (y V y)) ) V (T V T)) V (((x V x) V (y V y)) V T))
+(((((x V x) V (y V y)) V (((x V x) V (y V y)))) V (T V T)) V (((x V x) V (y V y)) V T))
 (~(x & y))
 ```
 
@@ -370,7 +370,7 @@ true
 
 * Truth values are a single capital letter: `T`, `F`
 * Spaces and parenthesis in the binary expressions \&, |, ^, A, V, \#: `(x & y)`, `(x | y)`, `(x ^ y)`, `(x A y)`, `(x V y)`, `(x # y)`
-* Parenthesis (but no spaces) in ~: `~(x)` (and have double parenthesis if they come from the inner expression)
+* Parenthesis (but no spaces) in ~: `(~(x))` (and have double parenthesis if they come from the inner expression)
 
 ---
 
