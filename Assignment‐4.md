@@ -39,7 +39,7 @@ Here, `x` and `y` are variables.
 
 Note that this somewhat complicated expression is composed of atomic expressions which are either binary or unary, arranged in a tree structure. The expression itself is the root of the tree.
 
-Unary operators perform an action with a single operand, while binary operators perform actions with two operands[^3][^4][^9].
+Unary operators perform an action with a single operand, while binary operators perform actions with two operands.
 
 The unary expressions are:
 
