@@ -1,6 +1,6 @@
 ## Logical Expressions, Nand and Nor Logic and Logical Simplification
 
-**Due Date: 21.12.25**
+**Due Date: 22.12.25**
 
 **Remember to read the _notes_ at the bottom before you start working on this assignment, and _what to submit_ at the end**
 
