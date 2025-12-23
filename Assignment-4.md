@@ -183,6 +183,8 @@ public interface Expression {
 }
 ```
 
+Note: Exceptions should be propagated to the main method and caught there, printing an error message to the user. The exact content of the message is not important.
+
 You should write the following classes, each of them corresponding to an atomic expression, and each of them should implement the Expression interface:
 
 * `Val`, `Var` -- representing truth values and variables.
@@ -370,8 +372,8 @@ true
 
 * Truth values are a single capital letter: `T`, `F`
 * Spaces and parenthesis in the binary expressions \&, |, ^, A, V, \#: `(x & y)`, `(x | y)`, `(x ^ y)`, `(x A y)`, `(x V y)`, `(x # y)`
-* Parenthesis (but no spaces) in ~: `(~(x))` (and have double parenthesis if they come from the inner expression)
-
+* Parenthesis (but no spaces) in Not: `(~(x))`
+* In Not, preserve the parentheses of the inner expression. For example, if A & B is the inner expression, the result is (~((A & B))) (double parentheses).
 ---
 
 ## **Notes**
@@ -381,6 +383,10 @@ true
 > **You are not allowed to use the function `instanceof`.**
 >
 > **The assignment will be checked AUTOMATICALLY, please submit it with correct printing format, otherwise you'll get 0.**
+>
+> ** Exceptions should be propagated to the main method and caught there, printing an error message to the user. The exact content of the message is not important.
+>
+> ** Like in the previous assignment, it is OK to have the hashCode checkstyle error.
 >
 > **READ THESE NOTES CAREFULLY BEFORE STARTING!**
 
