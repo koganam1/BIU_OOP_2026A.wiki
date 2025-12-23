@@ -22,6 +22,23 @@ We will be adding the following capabilities:
 
 In terms of object-oriented techniques, the main new technique we will be using is the `Listener` pattern (also called `Observer`). Any use of inheritance in your assignment is also welcome.
 
+---
+
+## Before You Start – Planning and UML Diagram
+
+In this assignment, you are required not only to implement the game components, but also to **plan your design in advance**.
+Before writing any code, you must prepare a **UML Class Diagram** that includes all the classes and interfaces that are involved in your implementation.
+
+We reviewed **UML Class Diagrams** in previous recitations.
+If you want an additional reference, you may read this overview from GeeksforGeeks:
+[https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-class-diagrams/](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-class-diagrams/)
+
+You may use **draw.io** to create the diagram, or any other diagramming tool, and submit it along with your code. Using AI-based tools to assist you in producing the diagram is also allowed.
+
+Most (or all) of the diagram should be prepared **before you start coding**, and should guide your design decisions throughout the implementation.
+
+---
+
 ## Part 0: Code Organization Into Packages
 
 By this point, your project probably has a non-trivial number of classes. We want to organize them into **packages**. Java packages provide a mechanism of grouping related pieces of code together and separating less-related ones.
@@ -47,22 +64,6 @@ the `build.xml` we provide you for this assignment will know how to handle compi
 the command `ant compile` will compile the entire project.
 
 
----
-
-## Before You Start – Planning and UML Diagram
-
-In this assignment, you are required not only to implement the game components, but also to **plan your design in advance**.
-Before writing any code, you must prepare a **UML Class Diagram** that includes all the classes and interfaces that are involved in your implementation.
-
-We reviewed **UML Class Diagrams** in previous recitations.
-If you want an additional reference, you may read this overview from GeeksforGeeks:
-[https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-class-diagrams/](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-class-diagrams/)
-
-You may use **draw.io** to create the diagram, or any other diagramming tool, and submit it along with your code. Using AI-based tools to assist you in producing the diagram is also allowed.
-
-Most (or all) of the diagram should be prepared **before you start coding**, and should guide your design decisions throughout the implementation.
-
----
 
 ## Part 1 -- Removing Blocks
 	
