@@ -183,7 +183,7 @@ public interface Expression {
 }
 ```
 
-Note: Exceptions should be propagated to the main method and caught there, printing an error message to the user. The exact content of the message is not important.
+**Note**: Exceptions should be propagated to the main method and caught there, printing an error message to the user. The exact content of the message is not important.
 
 You should write the following classes, each of them corresponding to an atomic expression, and each of them should implement the Expression interface:
 
