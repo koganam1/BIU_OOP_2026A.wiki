@@ -373,7 +373,8 @@ true
 * Truth values are a single capital letter: `T`, `F`
 * Spaces and parenthesis in the binary expressions \&, |, ^, A, V, \#: `(x & y)`, `(x | y)`, `(x ^ y)`, `(x A y)`, `(x V y)`, `(x # y)`
 * Parenthesis (but no spaces) in Not: `(~(x))`
-* In Not, preserve the parentheses of the inner expression. For example, if A & B is the inner expression, the result is (~((A & B))) (double parentheses).
+* In Not, preserve the parentheses of the inner expression. For example, if A & B is the inner expression, the result is
+ (~((A & B))) (double parentheses).
 ---
 
 ## **Notes**
