@@ -384,9 +384,9 @@ true
 >
 > **The assignment will be checked AUTOMATICALLY, please submit it with correct printing format, otherwise you'll get 0.**
 >
-> ** Exceptions should be propagated to the main method and caught there, printing an error message to the user. The exact content of the message is not important.
+> **Exceptions should be propagated to the main method and caught there, printing an error message to the user. The exact content of the message is not important.**
 >
-> ** Like in the previous assignment, it is OK to have the hashCode checkstyle error.
+> **Like in the previous assignment, it is OK to have the hashCode checkstyle error.**
 >
 > **READ THESE NOTES CAREFULLY BEFORE STARTING!**
 
