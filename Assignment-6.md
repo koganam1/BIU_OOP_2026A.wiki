@@ -152,6 +152,16 @@ Use the **second constructor** of `TicTacToe` to initialize the game with two pl
 
 A `build.xml` file will be provided.
 
+**Libraries Note**
+
+The provided `build.xml` expects JUnit and Hamcrest libraries to be available under a `lib/` directory at the root of the project.
+
+Make sure the following files exist in the `lib` folder:
+- `junit-4.13.2.jar`
+- `hamcrest-3.0.jar` (or the version specified in `build.xml`)
+
+Do **not** modify `build.xml`.
+
 ### Before Submitting:
 
 - Run `ant compile`
@@ -177,11 +187,14 @@ A `build.xml` file will be provided.
 
 The final submission should be a zip file named `ass6.zip` with the following structure:
 
-```
+```text
 ass6.zip
 ├── build.xml
 ├── class_diagram.pdf
 ├── sequence_diagram.pdf
+├── lib
+│   ├── hamcrest-3.0.jar
+│   └── junit-4.13.2.jar
 ├── src
 │   └── tdd
 │       ├── TicTacToe.java
@@ -193,4 +206,5 @@ ass6.zip
     └── tdd
         ├── AutoPlayerTest.java
         └── TicTacToeTest.java
+
 **Good Luck!**
